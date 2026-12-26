@@ -14,7 +14,6 @@ import {
   Loader2,
   KeyRound,
   Save,
-  Sparkles,
 } from "lucide-react";
 import type { PortalSettings, QuestionItem, SessionUser } from "@/lib/types";
 import { CLASS_OPTIONS, TOPIC_OPTIONS } from "@/lib/constants";
@@ -260,15 +259,15 @@ export function StudentDashboardClient({
       <section className="glass-card rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
-              <Sparkles className="h-3.5 w-3.5" /> {user.class_name || "छात्र"}
-              {user.roll_no ? ` • रोल नं. ${user.roll_no}` : ""}
-            </div>
-            <h2 className="mt-2 text-xl font-extrabold text-slate-900 sm:text-2xl">
-              नमस्ते, {user.name}! 👋
+            <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+              {user.class_name || "छात्र"}
+              {user.roll_no ? ` · रोल ${user.roll_no}` : ""}
+            </span>
+            <h2 className="mt-1.5 text-lg font-bold text-slate-900 sm:text-xl">
+              {user.name}
             </h2>
-            <p className="text-xs text-slate-500 sm:text-sm">
-              पंजीकृत मोबाइल: {user.phone} (यह नंबर केवल शिक्षक को दिखता है)
+            <p className="text-xs text-slate-500">
+              मोबाइल: {user.phone} (केवल शिक्षक को दृश्य)
             </p>
           </div>
 
@@ -341,8 +340,8 @@ export function StudentDashboardClient({
       {/* ASK TAB */}
       {tab === "ask" && (
         <section className="glass-card rounded-3xl p-5 sm:p-7">
-          <h3 className="border-b border-violet-100 pb-3 text-lg font-extrabold text-indigo-800 sm:text-xl">
-            अपना गणित का प्रश्न पूछें (एक बार में अधिकतम 2 प्रश्न)
+          <h3 className="border-b border-slate-200 pb-3 text-base font-bold text-slate-900">
+            प्रश्न दर्ज करें (अधिकतम 2 एक साथ)
           </h3>
 
           <form onSubmit={handleSubmitQuestions} className="mt-5 space-y-5">
@@ -396,9 +395,9 @@ export function StudentDashboardClient({
             </div>
 
             {/* Question 1 */}
-            <div className="space-y-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/80 to-pink-50/70 p-4 sm:p-5">
-              <p className="text-sm font-extrabold text-violet-800">
-                📌 प्रश्न 1 (मुख्य प्रश्न)
+            <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+                प्रश्न 1
               </p>
               <textarea
                 rows={3}
@@ -423,9 +422,9 @@ export function StudentDashboardClient({
             </div>
 
             {/* Question 2 */}
-            <div className="space-y-3 rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-sky-50/70 p-4 sm:p-5">
-              <p className="text-sm font-extrabold text-indigo-800">
-                📌 प्रश्न 2 (वैकल्पिक — यदि दूसरा प्रश्न भी हो)
+            <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+                प्रश्न 2 (वैकल्पिक)
               </p>
               <textarea
                 rows={3}
@@ -452,15 +451,15 @@ export function StudentDashboardClient({
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:from-emerald-700 hover:to-teal-700 disabled:opacity-60 sm:text-base"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-900 py-3 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-5 w-5 animate-spin" /> प्रश्न सुरक्षित हो रहे हैं...
+                  <Loader2 className="h-4 w-4 animate-spin" /> सेव हो रहा है...
                 </>
               ) : (
                 <>
-                  <Send className="h-5 w-5" /> प्रश्न सबमिट करें (सीधे सर के पोर्टल पर भेजें)
+                  <Send className="h-4 w-4" /> प्रश्न सबमिट करें
                 </>
               )}
             </button>
@@ -468,8 +467,8 @@ export function StudentDashboardClient({
 
           {lastSubmitted && (
             <div className="mt-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-5 text-center">
-              <p className="text-base font-extrabold text-emerald-900">
-                ✔ आपके {lastSubmitted.count} प्रश्न सफलतापूर्वक पोर्टल पर जुड़ गए हैं!
+              <p className="text-sm font-bold text-emerald-900">
+                {lastSubmitted.count} प्रश्न सफलतापूर्वक दर्ज हो गए हैं।
               </p>
               <p className="mt-1 text-xs text-emerald-800 sm:text-sm">
                 {shortTeacher} के व्हाट्सएप ({settings.teacher_whatsapp}) पर तुरंत

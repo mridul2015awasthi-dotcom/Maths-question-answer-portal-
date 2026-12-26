@@ -134,7 +134,7 @@ async function main() {
       ${DEFAULT_PORTAL_TITLE},
       ${DEFAULT_TEACHER_NAME},
       ${DEFAULT_TEACHER_PHONE},
-      'स्वागत है! अपना खाता बनाकर गणित के प्रश्न फोटो सहित पूछें और मृदुल सर के विस्तृत हल प्राप्त करें।'
+      ''
     )
     ON CONFLICT (id) DO NOTHING;
   `;

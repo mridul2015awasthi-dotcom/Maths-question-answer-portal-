@@ -42,10 +42,7 @@ export function RegisterForm() {
         setError(data.error || "खाता नहीं बन सका।");
         return;
       }
-      showToast(
-        "✔ आपका छात्र खाता बन गया है! अब आप प्रश्न पूछ सकते हैं।",
-        "success"
-      );
+      showToast("खाता बन गया है।", "success");
       router.push("/student");
       router.refresh();
     } catch {
@@ -56,23 +53,16 @@ export function RegisterForm() {
   }
 
   return (
-    <div className="glass-card mx-auto w-full max-w-lg rounded-3xl p-6 sm:p-8">
-      <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-          <UserPlus className="h-3.5 w-3.5" /> छात्र पंजीकरण (मुफ़्त)
-        </span>
-        <h2 className="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">
-          नया छात्र खाता बनाएं
-        </h2>
-        <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-          एक बार पंजीकरण करें और अपने सभी प्रश्नों व हल का इतिहास सुरक्षित रखें
-        </p>
-      </div>
+    <div className="glass-card mx-auto w-full max-w-md rounded-xl p-6 sm:p-7">
+      <h2 className="text-lg font-bold text-slate-900">छात्र पंजीकरण</h2>
+      <p className="mt-1 text-xs text-slate-500">
+        प्रश्न भेजने और उत्तर देखने के लिए अपनी जानकारी दर्ज करें।
+      </p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
         <div>
-          <label className="block text-sm font-semibold text-slate-700">
-            पूरा नाम <span className="text-rose-500">*</span>
+          <label className="block text-xs font-semibold text-slate-700">
+            पूरा नाम <span className="text-rose-600">*</span>
           </label>
           <input
             type="text"
@@ -80,19 +70,19 @@ export function RegisterForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="जैसे: राहुल कुमार"
-            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-semibold text-slate-700">
-              कक्षा (Class) <span className="text-rose-500">*</span>
+            <label className="block text-xs font-semibold text-slate-700">
+              कक्षा <span className="text-rose-600">*</span>
             </label>
             <select
               value={className}
               onChange={(e) => setClassName(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700"
             >
               {CLASS_OPTIONS.map((c) => (
                 <option key={c} value={c}>
@@ -102,54 +92,52 @@ export function RegisterForm() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-slate-700">
               रोल नंबर (वैकल्पिक)
             </label>
             <input
               type="text"
               value={rollNo}
               onChange={(e) => setRollNo(e.target.value)}
-              placeholder="जैसे: 24"
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+              placeholder="रोल नंबर"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-700">
-            मोबाइल / व्हाट्सएप नंबर (10 अंक){" "}
-            <span className="text-rose-500">*</span>
+          <label className="block text-xs font-semibold text-slate-700">
+            मोबाइल नंबर (10 अंक) <span className="text-rose-600">*</span>
           </label>
           <input
             type="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="जैसे: 9876543210"
-            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            placeholder="9876543210"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
           />
           <p className="mt-1 text-[11px] text-slate-500">
-            आपका नंबर केवल मृदुल सर को ही दिखेगा, सार्वजनिक बोर्ड पर नहीं।
+            मोबाइल नंबर केवल शिक्षक को दिखाई देगा।
           </p>
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700">
             ईमेल (वैकल्पिक)
           </label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="यदि हो तो लिखें"
-            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+            placeholder="name@example.com"
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-700"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-700">
-            पासवर्ड बनाएं (कम से कम 6 अक्षर){" "}
-            <span className="text-rose-500">*</span>
+          <label className="block text-xs font-semibold text-slate-700">
+            पासवर्ड (न्यूनतम 6 अक्षर) <span className="text-rose-600">*</span>
           </label>
           <div className="relative mt-1">
             <input
@@ -159,8 +147,8 @@ export function RegisterForm() {
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="ऐसा पासवर्ड चुनें जो याद रहे"
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-11 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              placeholder="पासवर्ड बनाएं"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-10 text-sm outline-none focus:border-indigo-700 focus:ring-2 focus:ring-indigo-100"
             />
             <button
               type="button"
@@ -178,35 +166,35 @@ export function RegisterForm() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-700">
-            ❌ {error}
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+            {error}
           </div>
         )}
 
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-3 text-sm font-extrabold text-white shadow-md transition hover:from-emerald-700 hover:to-teal-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-900 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-60"
         >
           {submitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" /> खाता बन रहा है...
+              <Loader2 className="h-4 w-4 animate-spin" /> प्रतीक्षा करें...
             </>
           ) : (
             <>
-              <UserPlus className="h-4 w-4" /> खाता बनाएं और शुरू करें
+              <UserPlus className="h-4 w-4" /> खाता बनाएं
             </>
           )}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-sm text-slate-600">
+      <p className="mt-4 border-t border-slate-100 pt-4 text-center text-xs text-slate-600">
         पहले से खाता है?{" "}
         <Link
           href="/login"
-          className="font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-900"
+          className="font-semibold text-indigo-800 underline underline-offset-2"
         >
-          यहाँ साइन इन करें
+          लॉगिन करें
         </Link>
       </p>
     </div>

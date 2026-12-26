@@ -372,11 +372,11 @@ export function TeacherDashboardClient({
       <section className="glass-card rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold text-pink-800 sm:text-2xl">
-              शिक्षक डैशबोर्ड — {teacher.name}
+            <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+              शिक्षक पैनल — {teacher.name}
             </h2>
-            <p className="text-xs text-slate-500 sm:text-sm">
-              सभी पंजीकृत छात्र, उनके प्रश्न, मोबाइल नंबर और हल यहाँ से प्रबंधित करें
+            <p className="text-xs text-slate-500">
+              छात्र खाते, प्रश्न, उत्तर और पोर्टल सेटिंग्स
             </p>
           </div>
           <button
@@ -387,9 +387,9 @@ export function TeacherDashboardClient({
               void refreshKpi();
               showToast("डेटा रिफ्रेश हो गया।", "info");
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-sky-700 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
-            <RefreshCw className="h-4 w-4" /> ताज़ा डेटा देखें
+            <RefreshCw className="h-3.5 w-3.5" /> रिफ्रेश
           </button>
         </div>
 
@@ -533,8 +533,8 @@ export function TeacherDashboardClient({
                 className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none"
               >
                 <option value="all">सभी स्थिति</option>
-                <option value="pending">⏳ प्रतीक्षारत</option>
-                <option value="answered">✅ हल हो चुके</option>
+                <option value="pending">लंबित</option>
+                <option value="answered">हल हो चुके</option>
               </select>
 
               <select
@@ -556,8 +556,8 @@ export function TeacherDashboardClient({
                 className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none"
               >
                 <option value="all">सार्वजनिक + निजी</option>
-                <option value="public">🌐 सार्वजनिक</option>
-                <option value="private">🔒 निजी</option>
+                <option value="public">सार्वजनिक</option>
+                <option value="private">निजी</option>
               </select>
             </div>
 
@@ -705,10 +705,10 @@ export function TeacherDashboardClient({
                     {/* Answer composer */}
                     <div className="mt-4 space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label className="text-sm font-extrabold text-emerald-900">
+                        <label className="text-xs font-bold text-slate-800">
                           {item.status === "answered"
-                            ? "✅ प्रकाशित उत्तर / हल (संपादित करें):"
-                            : "✍️ उत्तर / हल लिखें:"}
+                            ? "प्रकाशित उत्तर (संपादित करें)"
+                            : "उत्तर / हल लिखें"}
                         </label>
                         <select
                           value={draft.visibility}
@@ -720,10 +720,10 @@ export function TeacherDashboardClient({
                                   : "public",
                             })
                           }
-                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold"
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium"
                         >
-                          <option value="public">🌐 सार्वजनिक बोर्ड पर दिखाएं</option>
-                          <option value="private">🔒 केवल छात्र व शिक्षक</option>
+                          <option value="public">सार्वजनिक बोर्ड</option>
+                          <option value="private">केवल छात्र व शिक्षक</option>
                         </select>
                       </div>
 

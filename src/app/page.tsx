@@ -1,16 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import {
-  CheckCircle2,
-  Clock,
-  HelpCircle,
-  Users,
-  GraduationCap,
-  ShieldCheck,
-  Sparkles,
-  Camera,
-  MessageCircle,
-} from "lucide-react";
+import { PlusCircle, ShieldCheck, LogIn } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getPortalSettings } from "@/lib/settings";
 import { getDb } from "@/lib/db";
@@ -134,115 +124,91 @@ export default async function HomePage() {
   ]);
   const { stats, questions } = await loadInitialHomeData(user?.id || null);
 
-  const primaryCtaHref =
-    user?.role === "teacher"
-      ? "/teacher"
-      : user?.role === "student"
-        ? "/student"
-        : "/register";
-
   return (
     <>
       <SiteHeader settings={settings} user={user} activePath="home" />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-3 py-6 sm:px-4 sm:py-8">
-        {/* Hero Card */}
-        <section className="glass-card overflow-hidden rounded-3xl p-5 sm:p-7">
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800">
-                <Sparkles className="h-3.5 w-3.5" /> साफ़ फोटो अपलोड • सुरक्षित खाता • लाइव हल
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-6 sm:px-6">
+        {/* Compact Overview & Actions Bar */}
+        <section className="glass-card rounded-xl p-4 sm:p-5">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4">
+              <div>
+                <div className="text-xs font-medium text-slate-500">
+                  कुल प्रश्न
+                </div>
+                <div className="text-2xl font-bold tabular-nums text-slate-900">
+                  {stats.total_questions}
+                </div>
               </div>
-              <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                कोई भी गणित का प्रश्न अटका है? सीधे मृदुल सर से हल पाएं!
-              </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                अपने मोबाइल नंबर से तुरंत खाता बनाएं, कॉपी या किताब की साफ़ फोटो
-                खींचकर एक बार में 2 प्रश्न भेजें, और जब सर हल अपलोड करें तो सीधे
-                व्हाट्सएप सूचना व पोर्टल पर पूरा हल देखें।
-              </p>
+              <div>
+                <div className="text-xs font-medium text-slate-500">
+                  हल किए गए
+                </div>
+                <div className="text-2xl font-bold tabular-nums text-emerald-700">
+                  {stats.answered_questions}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-medium text-slate-500">
+                  लंबित प्रश्न
+                </div>
+                <div className="text-2xl font-bold tabular-nums text-amber-700">
+                  {stats.pending_questions}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-medium text-slate-500">
+                  पंजीकृत छात्र
+                </div>
+                <div className="text-2xl font-bold tabular-nums text-indigo-900">
+                  {stats.total_students}
+                </div>
+              </div>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+              {user?.role === "teacher" ? (
                 <Link
-                  href={primaryCtaHref}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:from-emerald-700 hover:to-teal-700"
+                  href="/teacher"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
                 >
-                  <GraduationCap className="h-4 w-4" />
-                  {user?.role === "teacher"
-                    ? "शिक्षक डैशबोर्ड खोलें"
-                    : user?.role === "student"
-                      ? "अपना प्रश्न पूछें"
-                      : "छात्र पंजीकरण करें (मुफ़्त)"}
+                  <ShieldCheck className="h-4 w-4" /> शिक्षक पैनल
                 </Link>
-
-                {!user && (
+              ) : user?.role === "student" ? (
+                <Link
+                  href="/student"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-900 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+                >
+                  <PlusCircle className="h-4 w-4" /> प्रश्न पूछें
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-900 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
+                  >
+                    <PlusCircle className="h-4 w-4" /> छात्र पंजीकरण
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <LogIn className="h-4 w-4" /> छात्र लॉगिन
+                  </Link>
                   <Link
                     href="/login?role=teacher"
-                    className="inline-flex items-center gap-2 rounded-xl border border-pink-300 bg-pink-50 px-4 py-3 text-sm font-bold text-pink-700 transition hover:bg-pink-100"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     <ShieldCheck className="h-4 w-4" /> शिक्षक लॉगिन
                   </Link>
-                )}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:w-[340px] lg:grid-cols-2">
-              <div className="rounded-2xl bg-indigo-50 p-3.5 text-center ring-1 ring-indigo-100">
-                <HelpCircle className="mx-auto h-5 w-5 text-indigo-600" />
-                <div className="mt-1 text-2xl font-extrabold text-indigo-900">
-                  {stats.total_questions}
-                </div>
-                <div className="text-[11px] font-semibold text-indigo-700">
-                  कुल प्रश्न
-                </div>
-              </div>
-              <div className="rounded-2xl bg-emerald-50 p-3.5 text-center ring-1 ring-emerald-100">
-                <CheckCircle2 className="mx-auto h-5 w-5 text-emerald-600" />
-                <div className="mt-1 text-2xl font-extrabold text-emerald-900">
-                  {stats.answered_questions}
-                </div>
-                <div className="text-[11px] font-semibold text-emerald-700">
-                  हल किए गए
-                </div>
-              </div>
-              <div className="rounded-2xl bg-amber-50 p-3.5 text-center ring-1 ring-amber-100">
-                <Clock className="mx-auto h-5 w-5 text-amber-600" />
-                <div className="mt-1 text-2xl font-extrabold text-amber-900">
-                  {stats.pending_questions}
-                </div>
-                <div className="text-[11px] font-semibold text-amber-700">
-                  प्रतीक्षारत
-                </div>
-              </div>
-              <div className="rounded-2xl bg-pink-50 p-3.5 text-center ring-1 ring-pink-100">
-                <Users className="mx-auto h-5 w-5 text-pink-600" />
-                <div className="mt-1 text-2xl font-extrabold text-pink-900">
-                  {stats.total_students}
-                </div>
-                <div className="text-[11px] font-semibold text-pink-700">
-                  पंजीकृत छात्र
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-4 text-xs text-slate-600 sm:grid-cols-3 sm:text-sm">
-            <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
-              <GraduationCap className="h-4 w-4 shrink-0 text-indigo-600" />
-              <span>1. मोबाइल नंबर से छात्र खाता बनाएं</span>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
-              <Camera className="h-4 w-4 shrink-0 text-pink-600" />
-              <span>2. प्रश्न लिखें या साफ़ फोटो अपलोड करें</span>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
-              <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
-              <span>3. सर का हल व व्हाट्सएप सूचना पाएं</span>
+                </>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Live Q&A Board */}
+        {/* Q&A Board */}
         <PublicBoardClient
           initialQuestions={questions}
           user={user}

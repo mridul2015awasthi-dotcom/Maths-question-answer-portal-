@@ -123,12 +123,12 @@ export function QuestionDetailClient({
           </div>
 
           {isAnswered ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
-              <CheckCircle2 className="h-4 w-4" /> हल प्रकाशित है
+            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
+              <CheckCircle2 className="h-3.5 w-3.5" /> हल उपलब्ध
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800">
-              <Clock className="h-4 w-4" /> प्रतीक्षारत
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+              <Clock className="h-3.5 w-3.5" /> लंबित
             </span>
           )}
         </div>
@@ -166,8 +166,8 @@ export function QuestionDetailClient({
         {isAnswered ? (
           <div className="mt-8 rounded-2xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-base font-extrabold text-emerald-900 sm:text-lg">
-                ✅ {item.answered_by_name || shortTeacher} का उत्तर / हल
+              <h3 className="text-sm font-bold text-emerald-900">
+                उत्तर — {item.answered_by_name || shortTeacher}
               </h3>
               {item.answered_at && (
                 <span className="text-xs font-semibold text-emerald-700">
@@ -198,8 +198,8 @@ export function QuestionDetailClient({
             )}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">
-            ⏳ यह प्रश्न अभी मृदुल सर के पास है। उत्तर प्रकाशित होते ही यहीं दिखाई देगा।
+          <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm font-medium text-amber-900">
+            शिक्षक के उत्तर की प्रतीक्षा है।
           </div>
         )}
       </article>

@@ -51,8 +51,8 @@ export default async function QuestionDetailPage({
         <SiteHeader settings={settings} user={user} />
         <main className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-4 py-16">
           <div className="glass-card rounded-3xl p-8 text-center">
-            <h2 className="text-xl font-extrabold text-slate-900">
-              🔒 यह निजी प्रश्न है
+            <h2 className="text-lg font-bold text-slate-900">
+              निजी प्रश्न
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               इस प्रश्न को केवल इसे पूछने वाले छात्र और मृदुल सर ही देख सकते हैं।

@@ -11,6 +11,7 @@ import {
   Megaphone,
   UserPlus,
   LogIn,
+  Sigma,
 } from "lucide-react";
 import type { PortalSettings, SessionUser } from "@/lib/types";
 import { useToast } from "./ToastProvider";
@@ -27,76 +28,84 @@ export function SiteHeader({ settings, user, activePath }: SiteHeaderProps) {
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    showToast("आप सफलतापूर्वक लॉगआउट हो गए।", "info");
+    showToast("लॉगआउट हो गया।", "info");
     router.push("/");
     router.refresh();
   }
 
   return (
-    <header className="w-full">
-      <div className="portal-gradient text-white shadow-lg">
-        <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-6 text-center sm:py-7">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-yellow-200 ring-1 ring-white/25">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            लाइव पोर्टल सक्रिय है • {settings.teacher_name}
-          </div>
-          <Link href="/" className="group">
-            <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl md:text-3xl">
-              {settings.school_name}
-            </h1>
-            <p className="mt-1 text-sm font-medium text-yellow-200 sm:text-base">
-              {settings.portal_title}
-            </p>
+    <header className="w-full border-b border-slate-200 bg-white">
+      <div className="portal-gradient text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/20">
+              <Sigma className="h-5 w-5 text-white" />
+            </div>
+            <div>
+              <h1 className="text-sm font-bold leading-tight tracking-tight sm:text-base">
+                {settings.school_name}
+              </h1>
+              <p className="text-[11px] font-medium text-slate-300 sm:text-xs">
+                {settings.portal_title}
+              </p>
+            </div>
           </Link>
+
+          <div className="hidden text-right text-xs text-slate-300 sm:block">
+            <div className="font-semibold text-white">
+              {settings.teacher_name}
+            </div>
+            <div className="text-[11px] text-slate-300">गणित विभाग</div>
+          </div>
         </div>
       </div>
 
       {settings.announcement_text && activePath === "home" && (
-        <div className="border-b border-amber-200 bg-amber-50 text-amber-950">
-          <div className="mx-auto flex max-w-5xl items-center justify-center gap-2 px-4 py-2 text-center text-xs font-medium sm:text-sm">
-            <Megaphone className="h-4 w-4 shrink-0 text-amber-600" />
+        <div className="border-b border-amber-200/80 bg-amber-50/90 text-amber-950">
+          <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-1.5 text-xs font-medium sm:px-6">
+            <Megaphone className="h-3.5 w-3.5 shrink-0 text-amber-700" />
             <span>{settings.announcement_text}</span>
           </div>
         </div>
       )}
 
-      <nav className="sticky top-0 z-40 border-b border-violet-200/70 bg-white/95 shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
-          <div className="flex items-center gap-1.5 sm:gap-2">
+      <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+          <div className="flex items-center gap-1">
             <Link
               href="/"
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                 activePath === "home"
-                  ? "bg-violet-100 text-violet-800"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
-              <Home className="h-4 w-4" /> Q&amp;A बोर्ड
+              <Home className="h-3.5 w-3.5" /> प्रश्नोत्तर बोर्ड
             </Link>
 
             {user?.role === "student" && (
               <Link
                 href="/student"
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                   activePath === "student"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "text-indigo-700 hover:bg-indigo-50"
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
-                <GraduationCap className="h-4 w-4" /> मेरा डैशबोर्ड
+                <GraduationCap className="h-3.5 w-3.5" /> छात्र डैशबोर्ड
               </Link>
             )}
 
             {user?.role === "teacher" && (
               <Link
                 href="/teacher"
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                   activePath === "teacher"
-                    ? "bg-pink-600 text-white shadow-sm"
-                    : "text-pink-700 hover:bg-pink-50"
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
-                <ShieldCheck className="h-4 w-4" /> शिक्षक डैशबोर्ड
+                <ShieldCheck className="h-3.5 w-3.5" /> शिक्षक पैनल
               </Link>
             )}
           </div>
@@ -104,33 +113,33 @@ export function SiteHeader({ settings, user, activePath }: SiteHeaderProps) {
           <div className="flex items-center gap-2">
             {user ? (
               <>
-                <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 sm:inline-flex">
+                <span className="hidden rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 sm:inline-flex">
                   {user.name}
                   {user.role === "student" && user.class_name
-                    ? ` (${user.class_name})`
+                    ? ` · ${user.class_name}`
                     : ""}
                 </span>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100 sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
-                  <LogOut className="h-4 w-4" /> लॉगआउट
+                  <LogOut className="h-3.5 w-3.5" /> लॉगआउट
                 </button>
               </>
             ) : (
               <>
                 <Link
-                  href="/register"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:text-sm"
+                  href="/login"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
-                  <UserPlus className="h-4 w-4" /> नया खाता
+                  <LogIn className="h-3.5 w-3.5" /> लॉगिन
                 </Link>
                 <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 sm:text-sm"
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-800"
                 >
-                  <LogIn className="h-4 w-4" /> साइन इन
+                  <UserPlus className="h-3.5 w-3.5" /> पंजीकरण
                 </Link>
               </>
             )}
