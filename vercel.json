@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Maths%20Question%20Answer%20Portal.html"
+    }
+  ]
+}
