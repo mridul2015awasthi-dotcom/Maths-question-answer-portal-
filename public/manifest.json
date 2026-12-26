@@ -1,0 +1,17 @@
+{
+  "name": "गणित प्रश्नोत्तर पोर्टल - रामाधीन सिंह इंटर कॉलेज",
+  "short_name": "गणित पोर्टल",
+  "description": "रामाधीन सिंह इंटर कॉलेज, बाबूगंज लखनऊ - गणित शंका समाधान एवं प्रश्नोत्तर पोर्टल",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

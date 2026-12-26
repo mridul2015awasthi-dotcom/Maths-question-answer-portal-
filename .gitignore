@@ -1,2 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel & environment secrets
 .vercel
 .env*
+
+# OS junk
+.DS_Store
+Thumbs.db
