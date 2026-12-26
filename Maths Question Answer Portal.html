@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>गणित प्रश्नोत्तर पोर्टल - रामाधीन सिंह इंटर कॉलेज</title>
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: linear-gradient(-45deg, #ffecd2, #fcb69f, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1); background-size: 400% 400%; animation: gradientBG 15s ease infinite; margin: 0; padding: 0; color: #1e293b; min-height: 100vh; }
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+header { background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777); color: white; padding: 24px 15px; text-align: center; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35); }
+header h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
+header p { margin: 6px 0 0; font-size: 15px; color: #fef08a; font-weight: 500; }
+.tab-radio { display: none; }
+.nav-tabs { display: flex; justify-content: center; background: rgba(255, 255, 255, 0.96); border-bottom: 2px solid rgba(124, 58, 237, 0.2); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.tab-label { padding: 14px 22px; font-size: 16px; font-weight: 700; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; user-select: none; }
+#radioStudent:checked ~ .nav-tabs label[for="radioStudent"], #radioTeacher:checked ~ .nav-tabs label[for="radioTeacher"] { color: #7c3aed; border-bottom: 3px solid #db2777; }
+#studentSection, #teacherSection { display: none; }
+#radioStudent:checked ~ .container #studentSection { display: block; }
+#radioTeacher:checked ~ .container #teacherSection { display: block; }
+#showPassCheck, #passText, #cssUnlockCheck { display: none; }
+#showPassCheck:checked ~ .pass-wrapper #passField { display: none; }
+#showPassCheck:checked ~ .pass-wrapper #passText { display: block; }
+#cssUnlockCheck:checked ~ #loginBox { display: none !important; }
+#cssUnlockCheck:checked ~ #teacherDashboard { display: block !important; }
+#passErrorBox { display: none; color: #dc2626; font-size: 14px; margin-top: 10px; font-weight: bold; }
+.container { max-width: 740px; margin: 25px auto; padding: 0 15px; }
+.box { background: rgba(255, 255, 255, 0.96); padding: 22px; border-radius: 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); margin-bottom: 25px; }
+.box h3 { margin-top: 0; color: #4f46e5; border-bottom: 2px solid #f3e8ff; padding-bottom: 10px; }
+.q-group { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); border: 1px solid #e9d5ff; padding: 15px; border-radius: 10px; margin-top: 15px; }
+.q-group-title { font-weight: bold; color: #7c3aed; font-size: 15px; margin-bottom: 5px; }
+label.field-label { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; color: #334155; }
+input[type="text"], input[type="tel"], input[type="password"], textarea { width: 100%; padding: 11px 12px; margin-top: 5px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: white; }
+.pass-wrapper { position: relative; display: flex; align-items: center; margin-top: 8px; }
+.pass-wrapper input { margin-top: 0; padding-right: 45px; }
+.eye-label { position: absolute; right: 12px; cursor: pointer; color: #4f46e5; font-size: 18px; user-select: none; }
+.upload-btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.upload-btn { flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; transition: 0.2s; user-select: none; }
+.btn-camera { background: #fdf2f8; color: #db2777; border: 1.5px solid #db2777; }
+.btn-camera:hover { background: #fce7f3; }
+.btn-gallery { background: #f5f3ff; color: #4f46e5; border: 1.5px solid #4f46e5; }
+.btn-gallery:hover { background: #ede9fe; }
+.hidden-file-input { display: none; }
+.file-status { font-size: 13px; color: #059669; font-weight: 600; margin-top: 6px; display: none; }
+.hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+.btn-primary { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 13px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 16px; }
+.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+.list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: rgba(255, 255, 255, 0.92); padding: 12px 16px; border-radius: 10px; }
+.btn-clear { background: #ea580c; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-refresh { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+#waAlertBox { display: none; background: #dcfce7; border: 1.5px solid #4ade80; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center; }
+.btn-whatsapp { display: inline-block; background: #25D366; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-top: 8px; }
+.btn-blue { display: block; width: 100%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 12px 16px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 14px; text-align: center; user-select: none; }
+.btn-danger { background: #dc2626; color: white; padding: 7px 14px; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
+.q-card { background: rgba(255, 255, 255, 0.96); padding: 18px; border-left: 6px solid #7c3aed; margin-bottom: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.teacher-card { border-left-color: #db2777; }
+.student-tag { font-weight: bold; color: #4f46e5; font-size: 16px; }
+.time-tag { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+.q-text { margin: 8px 0; font-size: 15px; line-height: 1.5; white-space: pre-wrap; }
+.attached-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin-top: 10px; border: 2px solid #e9d5ff; display: block; cursor: pointer; }
+.ans-box { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399; padding: 14px; margin-top: 14px; border-radius: 10px; color: #065f46; }
+.ans-title { font-weight: bold; font-size: 15px; color: #047857; margin-bottom: 5px; }
+.pending-badge { display: inline-block; background: #fef3c7; color: #b45309; padding: 5px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-top: 10px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.action-row .btn-blue, .action-row .btn-whatsapp { margin-top: 0; width: auto; }
+#teacherDashboard { display: none; }
+#loginBox { max-width: 420px; margin: 20px auto; text-align: center; }
+.status-pill { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 8px; }
+.empty-msg { text-align: center; color: #475569; padding: 20px; background: rgba(255,255,255,0.94); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+footer { text-align: center; padding: 22px; margin-top: 45px; background: #1e1b4b; color: #f8fafc; font-size: 14px; }
+footer span { color: #fde047; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<input type="radio" name="portalTabs" id="radioStudent" class="tab-radio" checked>
+<input type="radio" name="portalTabs" id="radioTeacher" class="tab-radio">
+
+<header>
+  <h1>रामाधीन सिंह इंटर कॉलेज, बाबूगंज लखनऊ</h1>
+  <p>गणित शंका समाधान एवं प्रश्नोत्तर पोर्टल (Maths Q&A Portal)</p>
+  <div id="syncStatusPill" class="status-pill">🟢 पोर्टल सक्रिय है</div>
+</header>
+
+<div class="nav-tabs">
+  <label for="radioStudent" class="tab-label">छात्र अनुभाग (Student Corner)</label>
+  <label for="radioTeacher" class="tab-label">शिक्षक लॉगिन (Teacher Login)</label>
+</div>
+
+<div class="container">
+  <div id="studentSection">
+    <div class="box">
+      <h3>अपना गणित का प्रश्न पूछें (एक बार में अधिकतम 2 प्रश्न)</h3>
+      <label class="field-label">छात्र का नाम एवं कक्षा:</label>
+      <input type="text" id="studentName" placeholder="जैसे: राहुल कुमार (कक्षा 12)">
+      <label class="field-label">व्हाट्सएप मोबाइल नंबर (वैकल्पिक):</label>
+      <input type="tel" id="studentPhone" placeholder="जैसे: 9876543210">
+
+      <!-- प्रश्न 1 -->
+      <div class="q-group">
+        <div class="q-group-title">📌 प्रश्न 1 (अनिवार्य)</div>
+        <label class="field-label">प्रश्न 1 लिखें:</label>
+        <textarea id="questionText1" rows="3" placeholder="अपना पहला गणित का प्रश्न यहाँ लिखें..."></textarea>
+        <label class="field-label">प्रश्न 1 की फोटो (कैमरा से खींचें या गैलरी से चुनें):</label>
+        <div class="upload-btn-group">
+          <label for="qCamInput1" class="upload-btn btn-camera">📷 कैमरा से फोटो खींचें</label>
+          <label for="qGalInput1" class="upload-btn btn-gallery">📁 गैलरी / फ़ाइल चुनें</label>
+        </div>
+        <input type="file" id="qCamInput1" class="hidden-file-input" accept="image/*" capture="environment" onchange="handleFileSelect('q1', this)">
+        <input type="file" id="qGalInput1" class="hidden-file-input" accept="image/*" onchange="handleFileSelect('q1', this)">
+        <div id="q1Status" class="file-status"></div>
+      </div>
+
+      <!-- प्रश्न 2 -->
+      <div class="q-group">
+        <div class="q-group-title">📌 प्रश्न 2 (वैकल्पिक - यदि दूसरा प्रश्न भी हो)</div>
+        <label class="field-label">प्रश्न 2 लिखें:</label>
+        <textarea id="questionText2" rows="3" placeholder="अपना दूसरा गणित का प्रश्न यहाँ लिखें..."></textarea>
+        <label class="field-label">प्रश्न 2 की फोटो (कैमरा से खींचें या गैलरी से चुनें):</label>
+        <div class="upload-btn-group">
+          <label for="qCamInput2" class="upload-btn btn-camera">📷 कैमरा से फोटो खींचें</label>
+          <label for="qGalInput2" class="upload-btn btn-gallery">📁 गैलरी / फ़ाइल चुनें</label>
+        </div>
+        <input type="file" id="qCamInput2" class="hidden-file-input" accept="image/*" capture="environment" onchange="handleFileSelect('q2', this)">
+        <input type="file" id="qGalInput2" class="hidden-file-input" accept="image/*" onchange="handleFileSelect('q2', this)">
+        <div id="q2Status" class="file-status"></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="submitQBtn" onclick="submitStudentQuestion()">प्रश्न सबमिट करें (सीधे सर के पोर्टल पर भेजें)</button>
+
+      <div id="waAlertBox">
+        <p style="margin: 0; color: #166534; font-weight: 600;">✔ आपका प्रश्न पोर्टल पर जुड़ गया है!</p>
+        <p style="margin: 5px 0 8px; font-size: 13px; color: #15803d;">मृदुल सर के व्हाट्सएप (6395504818) पर सूचित करने के लिए नीचे क्लिक करें:</p>
+        <a id="waRedirectBtn" href="#" target="_blank" class="btn-whatsapp">📲 व्हाट्सएप पर सर को सूचित करें</a>
+      </div>
+    </div>
+
+    <div class="list-header">
+      <h3 style="color: #4f46e5; margin: 0;">प्रश्न और शिक्षक के उत्तर (Q&A Board)</h3>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-refresh" onclick="syncWithCloud(true)">🔄 रिफ्रेश करें</button>
+        <button type="button" class="btn-clear" onclick="hideOldQuestionsLocally()">🧹 पुराने प्रश्न छिपाएं</button>
+      </div>
+    </div>
+    <div id="qaList">
+      <div class="empty-msg">अभी तक कोई प्रश्न नहीं पूछा गया है। ऊपर फॉर्म भरकर अपना गणित का प्रश्न पूछें।</div>
+    </div>
+  </div>
+
+  <div id="teacherSection">
+    <input type="checkbox" id="cssUnlockCheck" onchange="validateCssUnlock(this)">
+    <div id="loginBox" class="box">
+      <h3>शिक्षक लॉगिन (Teacher Login)</h3>
+      <p style="font-size: 14px; color: #64748b;">प्रश्नों के उत्तर लिखने के लिए पासवर्ड दर्ज करें</p>
+      <input type="checkbox" id="showPassCheck" onchange="syncPassInputs(this)">
+      <div class="pass-wrapper">
+        <input type="password" id="passField" placeholder="पासवर्ड दर्ज करें" oninput="document.getElementById('passText').value = this.value">
+        <input type="text" id="passText" placeholder="पासवर्ड दर्ज करें" oninput="document.getElementById('passField').value = this.value">
+        <label for="showPassCheck" class="eye-label" title="पासवर्ड देखें/छिपाएं">👁️</label>
+      </div>
+      <label for="cssUnlockCheck" class="btn-blue">लॉगिन करें</label>
+      <p id="passErrorBox">❌ गलत पासवर्ड! कृपया सही पासवर्ड डालें।</p>
+    </div>
+
+    <div id="teacherDashboard">
+      <div class="list-header">
+        <h3 style="margin: 0; color: #db2777;">शिक्षक डैशबोर्ड (सभी छात्रों के प्रश्न)</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-refresh" onclick="syncWithCloud(true)">🔄 नए प्रश्न देखें</button>
+          <label for="cssUnlockCheck" class="btn-danger" onclick="resetPassInputs()">लॉगआउट</label>
+        </div>
+      </div>
+      <div id="teacherList">
+        <div class="empty-msg">अभी तक किसी छात्र ने कोई प्रश्न नहीं भेजा है।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Developed by <span>Mradul Awasthi</span> | रामाधीन सिंह इंटर कॉलेज, बाबूगंज लखनऊ
+</footer>
+
+<script>
+var TOPIC_NAME = "ramadheen_inter_college_maths_qa_2026_mridul";
+var NTFY_PUBLISH_URL = "https://ntfy.sh/" + TOPIC_NAME;
+var NTFY_POLL_URL = "https://ntfy.sh/" + TOPIC_NAME + "/json?poll=1&since=all";
+var STORAGE_KEY = "ramadheen_maths_master_v18";
+var HIDDEN_KEY = "ramadheen_hidden_v18";
+
+var allQuestions = [];
+var hiddenIds = [];
+var selectedFiles = { q1: null, q2: null };
+var teacherSelectedFiles = {};
+
+try {
+  allQuestions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  hiddenIds = JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]");
+} catch (e) {
+  allQuestions = [];
+  hiddenIds = [];
+}
+
+function handleFileSelect(key, input) {
+  var statusEl = document.getElementById(key + "Status");
+  if (input.files && input.files[0]) {
+    selectedFiles[key] = input.files[0];
+    statusEl.innerText = "✔ फोटो चुनी गई: " + input.files[0].name;
+    statusEl.style.display = "block";
+  }
+}
+
+function handleTeacherFileSelect(index, input) {
+  var statusEl = document.getElementById("tAnsStatus_" + index);
+  if (input.files && input.files[0]) {
+    teacherSelectedFiles[index] = input.files[0];
+    statusEl.innerText = "✔ हल की फोटो चुनी गई: " + input.files[0].name;
+    statusEl.style.display = "block";
+  }
+}
+
+function saveLocalCache() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(allQuestions)); } catch (e) {}
+}
+
+function syncPassInputs(checkbox) {
+  var p1 = document.getElementById("passField");
+  var p2 = document.getElementById("passText");
+  if (checkbox.checked) { p2.value = p1.value; } else { p1.value = p2.value; }
+}
+
+function resetPassInputs() {
+  document.getElementById("passField").value = "";
+  document.getElementById("passText").value = "";
+  document.getElementById("showPassCheck").checked = false;
+  document.getElementById("passErrorBox").style.display = "none";
+}
+
+function validateCssUnlock(checkbox) {
+  if (checkbox.checked) {
+    var p1 = document.getElementById("passField").value;
+    var p2 = document.getElementById("passText").value;
+    var isChecked = document.getElementById("showPassCheck").checked;
+    var rawPass = isChecked ? p2 : p1;
+    var cleanPass = rawPass.replace(/\s+/g, "");
+    if (cleanPass === "mridulSIR123@" || cleanPass.toLowerCase() === "mridulsir123@") {
+      document.getElementById("passErrorBox").style.display = "none";
+      renderAllLists();
+      syncWithCloud(false);
+    } else {
+      checkbox.checked = false;
+      document.getElementById("passErrorBox").style.display = "block";
+    }
+  }
+}
+
+function syncWithCloud(showAlert) {
+  var statusPill = document.getElementById("syncStatusPill");
+  if (statusPill && showAlert) { statusPill.innerText = "🔄 सिंक हो रहा है..."; }
+  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timeoutId = controller ? setTimeout(function() { controller.abort(); }, 6000) : null;
+
+  fetch(NTFY_POLL_URL + "&_t=" + Date.now(), controller ? { signal: controller.signal } : {})
+    .then(function(res) {
+      if (timeoutId) clearTimeout(timeoutId);
+      return res.text();
+    })
+    .then(function(rawText) {
+      if (statusPill) statusPill.innerText = "🟢 लाइव क्लाउड से जुड़ा हुआ है";
+      if (!rawText || !rawText.trim()) {
+        renderAllLists();
+        if (showAlert) alert("✔ पोर्टल पूरी तरह अपडेट है!");
+        return;
+      }
+      var lines = rawText.trim().split("\n");
+      var questionMap = {};
+      var deletedMap = {};
+
+      for (var k = 0; k < allQuestions.length; k++) {
+        questionMap[allQuestions[k].id] = allQuestions[k];
+      }
+
+      for (var i = 0; i < lines.length; i++) {
+        try {
+          var evt = JSON.parse(lines[i]);
+          if (evt && evt.message) {
+            var payload = JSON.parse(evt.message);
+            if (payload && payload.action === "delete" && payload.id) {
+              deletedMap[payload.id] = true;
+              delete questionMap[payload.id];
+            } else if (payload && payload.id && !deletedMap[payload.id]) {
+              if (questionMap[payload.id]) {
+                if (payload.answer) questionMap[payload.id].answer = payload.answer;
+                if (payload.aImage) questionMap[payload.id].aImage = payload.aImage;
+                if (payload.qImage && !questionMap[payload.id].qImage) questionMap[payload.id].qImage = payload.qImage;
+              } else {
+                questionMap[payload.id] = payload;
+              }
+            }
+          }
+        } catch (parseErr) {}
+      }
+
+      var mergedList = [];
+      for (var key in questionMap) {
+        if (questionMap.hasOwnProperty(key) && !deletedMap[key]) {
+          mergedList.push(questionMap[key]);
+        }
+      }
+      mergedList.sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      allQuestions = mergedList;
+      saveLocalCache();
+      renderAllLists();
+      if (showAlert) alert("✔ सभी नए प्रश्न और उत्तर लोड हो गए हैं!");
+    })
+    .catch(function() {
+      if (timeoutId) clearTimeout(timeoutId);
+      if (statusPill) statusPill.innerText = "🟡 ऑफ़लाइन / लोकल मोड सक्रिय";
+      renderAllLists();
+      if (showAlert) alert("लोकल मेमोरी से प्रश्न दिखाए जा रहे हैं। ऑनलाइन सिंक के लिए इंटरनेट चालू रखें।");
+    });
+}
+
+function publishEventToCloud(payloadObj, callback) {
+  var jsonBody = JSON.stringify(payloadObj);
+  if (jsonBody.length > 3900) {
+    alert("⚠️ फोटो का साइज़ थोड़ा बड़ा है। कृपया प्रश्न को स्पष्ट लिखकर भेजें या कम साइज़ की फोटो चुनें।");
+    if (callback) callback(false);
+    return;
+  }
+  fetch(NTFY_PUBLISH_URL, {
+    method: "POST",
+    body: jsonBody
+  })
+    .then(function(res) {
+      if (!res.ok) throw new Error("Upload failed");
+      if (callback) callback(true);
+    })
+    .catch(function() {
+      if (callback) callback(false);
+    });
+}
+
+function compressFileObject(fileObj, callback) {
+  if (!fileObj) {
+    callback("");
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(event) {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement("canvas");
+      var MAX_WIDTH = 240;
+      var width = img.width;
+      var height = img.height;
+      if (width > MAX_WIDTH) {
+        height = Math.round(height * (MAX_WIDTH / width));
+        width = MAX_WIDTH;
+      }
+      canvas.width = width;
+      canvas.height = height;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+      callback(canvas.toDataURL("image/jpeg", 0.35));
+    };
+    img.onerror = function() { callback(""); };
+    img.src = event.target.result;
+  };
+  reader.onerror = function() { callback(""); };
+  reader.readAsDataURL(fileObj);
+}
+
+function escapeHTML(str) {
+  if (!str) return "";
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderAllLists() {
+  var qaList = document.getElementById("qaList");
+  var teacherList = document.getElementById("teacherList");
+  qaList.innerHTML = "";
+  teacherList.innerHTML = "";
+
+  var visibleStudentList = [];
+  for (var k = 0; k < allQuestions.length; k++) {
+    if (hiddenIds.indexOf(allQuestions[k].id) === -1) {
+      visibleStudentList.push(allQuestions[k]);
+    }
+  }
+
+  if (visibleStudentList.length === 0) {
+    qaList.innerHTML = "<div class='empty-msg'>अभी तक कोई प्रश्न नहीं पूछा गया है। ऊपर फॉर्म भरकर अपना गणित का प्रश्न पूछें।</div>";
+  } else {
+    for (var i = 0; i < visibleStudentList.length; i++) {
+      var item = visibleStudentList[i];
+      var qImgHTML = item.qImage ? '<img src="' + item.qImage + '" class="attached-img" alt="प्रश्न की फोटो" onclick="window.open(this.src)">' : "";
+      var aImgHTML = item.aImage ? '<img src="' + item.aImage + '" class="attached-img" alt="हल की फोटो" onclick="window.open(this.src)">' : "";
+      var qTextHTML = item.question ? '<div class="q-text">' + escapeHTML(item.question) + '</div>' : "";
+      var hasAns = (item.answer && item.answer.trim() !== "") || (item.aImage && item.aImage !== "");
+      var ansBlockHTML = "";
+
+      if (hasAns) {
+        var aTextHTML = item.answer ? '<div class="q-text">' + escapeHTML(item.answer) + '</div>' : "";
+        ansBlockHTML = '<div class="ans-box"><div class="ans-title">✅ मृदुल सर का उत्तर / हल:</div>' + aTextHTML + aImgHTML + '</div>';
+      } else {
+        ansBlockHTML = '<div class="pending-badge">⏳ शिक्षक के उत्तर की प्रतीक्षा है...</div>';
+      }
+
+      qaList.innerHTML += '<div class="q-card">' +
+        '<div class="student-tag">' + escapeHTML(item.name) + '</div>' +
+        '<div class="time-tag">🕒 ' + escapeHTML(item.time) + '</div>' +
+        qTextHTML + qImgHTML + ansBlockHTML + '</div>';
+    }
+  }
+
+  if (allQuestions.length === 0) {
+    teacherList.innerHTML = "<div class='empty-msg'>अभी तक किसी छात्र ने कोई प्रश्न नहीं भेजा है।</div>";
+  } else {
+    for (var j = 0; j < allQuestions.length; j++) {
+      var tItem = allQuestions[j];
+      var tqImgHTML = tItem.qImage ? '<img src="' + tItem.qImage + '" class="attached-img" alt="प्रश्न की फोटो" onclick="window.open(this.src)">' : "";
+      var phoneInfo = tItem.phone ? '<div style="font-size:13px; color:#475569;">📞 मोबाइल: ' + escapeHTML(tItem.phone) + '</div>' : "";
+      var tHasAns = (tItem.answer && tItem.answer.trim() !== "") || (tItem.aImage && tItem.aImage !== "");
+      var waShareBtn = "";
+
+      if (tHasAns) {
+        var ansSummary = tItem.answer ? tItem.answer : "[हल की फोटो पोर्टल पर अपलोड है]";
+        var waMsg = "नमस्ते *" + tItem.name + "*, रामाधीन सिंह इंटर कॉलेज गणित पोर्टल पर आपके प्रश्न का हल प्रकाशित कर दिया गया है: *प्रश्न:* " + (tItem.question || "[फोटो प्रश्न]") + " *उत्तर:* " + ansSummary + " पोर्टल खोलकर पूरा हल देखें। - *Mradul Awasthi*";
+        var waLink = (tItem.phone && tItem.phone.length >= 10) ? "https://wa.me/" + (tItem.phone.length === 10 ? "91" + tItem.phone : tItem.phone) + "?text=" + encodeURIComponent(waMsg) : "https://wa.me/?text=" + encodeURIComponent(waMsg);
+        waShareBtn = '<a href="' + waLink + '" target="_blank" class="btn-whatsapp">📲 छात्र को व्हाट्सएप पर सूचित करें</a>';
+      }
+
+      teacherList.innerHTML += '<div class="q-card teacher-card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<div class="student-tag">छात्र: ' + escapeHTML(tItem.name) + '</div>' +
+        '<button type="button" class="btn-danger" onclick="deleteSingleQuestion(' + j + ')">हटाएं (Delete)</button>' +
+        '</div>' +
+        '<div class="time-tag">🕒 ' + escapeHTML(tItem.time) + '</div>' +
+        phoneInfo +
+        (tItem.question ? '<div class="q-text"><strong>प्रश्न:</strong> ' + escapeHTML(tItem.question) + '</div>' : "") +
+        tqImgHTML +
+        '<label class="field-label">उत्तर / हल लिखें:</label>' +
+        '<textarea id="tAnsText_' + j + '" rows="3" placeholder="यहाँ गणित का हल लिखें...">' + escapeHTML(tItem.answer || "") + '</textarea>' +
+        '<label class="field-label">हल की फोटो (कैमरा से खींचें या फ़ाइल चुनें):</label>' +
+        '<div class="upload-btn-group">' +
+        '<label for="tCamImg_' + j + '" class="upload-btn btn-camera">📷 कैमरा से फोटो खींचें</label>' +
+        '<label for="tGalImg_' + j + '" class="upload-btn btn-gallery">📁 गैलरी / फ़ाइल चुनें</label>' +
+        '</div>' +
+        '<input type="file" id="tCamImg_' + j + '" class="hidden-file-input" accept="image/*" capture="environment" onchange="handleTeacherFileSelect(' + j + ', this)">' +
+        '<input type="file" id="tGalImg_' + j + '" class="hidden-file-input" accept="image/*" onchange="handleTeacherFileSelect(' + j + ', this)">' +
+        '<div id="tAnsStatus_' + j + '" class="file-status"></div>' +
+        (tItem.aImage ? '<div class="hint" style="color:#16a34a;">✔ हल की फोटो पहले से अपलोड है</div>' : "") +
+        '<div class="action-row">' +
+        '<button type="button" class="btn-blue" onclick="saveTeacherAnswer(' + j + ')">उत्तर पोर्टल पर सेव करें</button>' +
+        waShareBtn +
+        '</div></div>';
+    }
+  }
+}
+
+function saveTeacherAnswer(index) {
+  if (!allQuestions[index]) return;
+  var ansText = document.getElementById("tAnsText_" + index).value.trim();
+  var fileObj = teacherSelectedFiles[index] || null;
+  if (!ansText && !fileObj && !allQuestions[index].aImage) {
+    alert("कृपया पहले उत्तर लिखें या हल की फोटो चुनें!");
+    return;
+  }
+  compressFileObject(fileObj, function(imgData) {
+    allQuestions[index].answer = ansText;
+    if (imgData) { allQuestions[index].aImage = imgData; }
+    delete teacherSelectedFiles[index];
+    saveLocalCache();
+    renderAllLists();
+    publishEventToCloud(allQuestions[index], function(success) {
+      if (success) {
+        alert("✔ उत्तर लाइव पोर्टल पर सेव हो गया है! अब छात्र अपने मोबाइल पर पोर्टल खोलकर आपका उत्तर देख सकता है।");
+      }
+    });
+  });
+}
+
+function deleteSingleQuestion(index) {
+  if (confirm("क्या आप इस प्रश्न को पोर्टल से हमेशा के लिए हटाना चाहते हैं?")) {
+    var deletedId = allQuestions[index].id;
+    allQuestions.splice(index, 1);
+    saveLocalCache();
+    renderAllLists();
+    publishEventToCloud({ action: "delete", id: deletedId });
+  }
+}
+
+function hideOldQuestionsLocally() {
+  if (confirm("क्या आप अपनी स्क्रीन से पुराने प्रश्न छिपाना चाहते हैं? (सर के डैशबोर्ड पर प्रश्न सुरक्षित रहेंगे)")) {
+    for (var i = 0; i < allQuestions.length; i++) {
+      if (hiddenIds.indexOf(allQuestions[i].id) === -1) {
+        hiddenIds.push(allQuestions[i].id);
+      }
+    }
+    try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenIds)); } catch (e) {}
+    renderAllLists();
+  }
+}
+
+function submitStudentQuestion() {
+  var name = document.getElementById("studentName").value.trim();
+  var rawPhone = document.getElementById("studentPhone").value.trim().replace(/[^0-9]/g, "");
+  var q1 = document.getElementById("questionText1").value.trim();
+  var q2 = document.getElementById("questionText2").value.trim();
+  var file1 = selectedFiles.q1;
+  var file2 = selectedFiles.q2;
+
+  if (!name) {
+    alert("कृपया अपना नाम और कक्षा लिखें!");
+    return;
+  }
+  if (!q1 && !file1 && !q2 && !file2) {
+    alert("कृपया कम से कम एक प्रश्न लिखें या प्रश्न की फोटो चुनें!");
+    return;
+  }
+
+  var btn = document.getElementById("submitQBtn");
+  btn.disabled = true;
+  btn.innerText = "भेजा जा रहा है...";
+
+  compressFileObject(file1, function(img1Data) {
+    compressFileObject(file2, function(img2Data) {
+      var nowTs = Date.now();
+      var nowStr = new Date().toLocaleString("hi-IN", { dateStyle: "medium", timeStyle: "short" });
+      var newItems = [];
+      var summaryList = [];
+
+      if (q1 || img1Data) {
+        newItems.push({
+          id: "q_" + nowTs + "_1",
+          name: name,
+          phone: rawPhone,
+          question: q1,
+          qImage: img1Data,
+          answer: "",
+          aImage: "",
+          time: nowStr,
+          createdAt: nowTs
+        });
+        summaryList.push("प्रश्न 1: " + (q1 || "[फोटो संलग्न]"));
+      }
+
+      if (q2 || img2Data) {
+        newItems.push({
+          id: "q_" + (nowTs + 1) + "_2",
+          name: name,
+          phone: rawPhone,
+          question: q2,
+          qImage: img2Data,
+          answer: "",
+          aImage: "",
+          time: nowStr,
+          createdAt: nowTs + 1
+        });
+        summaryList.push("प्रश्न 2: " + (q2 || "[फोटो संलग्न]"));
+      }
+
+      var uploadedCount = 0;
+      var totalToUpload = newItems.length;
+
+      newItems.forEach(function(item) {
+        allQuestions.unshift(item);
+        publishEventToCloud(item, function(success) {
+          uploadedCount++;
+          if (uploadedCount === totalToUpload) {
+            saveLocalCache();
+            renderAllLists();
+
+            var waText = "नमस्ते मृदुल सर, मैं *" + name + "* हूँ। मैंने रामाधीन सिंह इंटर कॉलेज गणित पोर्टल पर नया प्रश्न पूछा है:\n" + summaryList.join("\n");
+            document.getElementById("waRedirectBtn").href = "https://wa.me/916395504818?text=" + encodeURIComponent(waText);
+            document.getElementById("waAlertBox").style.display = "block";
+
+            document.getElementById("questionText1").value = "";
+            document.getElementById("questionText2").value = "";
+            document.getElementById("qCamInput1").value = "";
+            document.getElementById("qGalInput1").value = "";
+            document.getElementById("qCamInput2").value = "";
+            document.getElementById("qGalInput2").value = "";
+            document.getElementById("q1Status").style.display = "none";
+            document.getElementById("q2Status").style.display = "none";
+            selectedFiles = { q1: null, q2: null };
+
+            btn.disabled = false;
+            btn.innerText = "प्रश्न सबमिट करें (सीधे सर के पोर्टल पर भेजें)";
+          }
+        });
+      });
+    });
+  });
+}
+
+window.onload = function() {
+  renderAllLists();
+  syncWithCloud(false);
+};
+</script>
+</body>
+</html>
