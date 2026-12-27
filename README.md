@@ -3,8 +3,6 @@
 **रामाधीन सिंह इंटर कॉलेज, बाबूगंज लखनऊ**  
 Teacher: **मृदुल अवस्थी (Mradul Awasthi)**
 
-**Live URL:** https://maths-question-answer-portal.vercel.app
-
 ## Features
 - **Student Registration & Login** (`/register`, `/login`) — 10-digit Indian mobile number + password (server-side bcrypt hashing + HttpOnly Postgres-backed sessions).
 - **Ask 1–2 Questions at Once** (`/student`) — choose chapter/topic, public vs private visibility, type questions, and upload crisp compressed photos from camera or gallery (stored in Vercel Blob).
