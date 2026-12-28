@@ -87,6 +87,9 @@ export function TeacherDashboardClient({
   );
   const [deleteTarget, setDeleteTarget] = useState<QuestionItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [deleteStudentTarget, setDeleteStudentTarget] =
+    useState<StudentDirectoryItem | null>(null);
+  const [deletingStudent, setDeletingStudent] = useState(false);
 
   // Settings form
   const [stSchool, setStSchool] = useState(initialSettings.school_name);
@@ -305,6 +308,38 @@ export function TeacherDashboardClient({
       showToast("हटाने में समस्या आई।", "error");
     } finally {
       setDeleting(false);
+    }
+  }
+
+  async function handleConfirmDeleteStudent() {
+    if (!deleteStudentTarget) return;
+    setDeletingStudent(true);
+    try {
+      const targetId = deleteStudentTarget.id;
+      const targetName = deleteStudentTarget.name;
+      const res = await fetch(`/api/teacher/students/${targetId}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "छात्र हटाया नहीं जा सका।", "error");
+        return;
+      }
+      showToast(
+        `${targetName} का खाता और उससे जुड़े प्रश्न हटा दिए गए।`,
+        "success"
+      );
+      setDeleteStudentTarget(null);
+      if (studentFilter?.id === targetId) {
+        setStudentFilter(null);
+        await Promise.all([loadStudents(), refreshKpi()]);
+      } else {
+        await Promise.all([loadQuestions(), loadStudents(), refreshKpi()]);
+      }
+    } catch {
+      showToast("छात्र हटाने में समस्या आई।", "error");
+    } finally {
+      setDeletingStudent(false);
     }
   }
 
@@ -928,6 +963,14 @@ export function TeacherDashboardClient({
                           >
                             प्रश्न देखें
                           </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteStudentTarget(st)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
+                            title="छात्र खाता हटाएं"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" /> हटाएं
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -1083,6 +1126,21 @@ export function TeacherDashboardClient({
         loading={deleting}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
+      />
+
+      <ConfirmModal
+        open={Boolean(deleteStudentTarget)}
+        title="छात्र खाता हमेशा के लिए हटाएं?"
+        description={
+          deleteStudentTarget
+            ? `क्या आप "${deleteStudentTarget.name}" (${deleteStudentTarget.phone}) को हटाना चाहते हैं? इस छात्र का लॉगिन सत्र, ${deleteStudentTarget.total_questions} प्रश्न और उनसे जुड़ी सभी फोटो स्थायी रूप से हट जाएँगी।`
+            : ""
+        }
+        confirmLabel="हाँ, छात्र हटाएं"
+        danger
+        loading={deletingStudent}
+        onConfirm={handleConfirmDeleteStudent}
+        onCancel={() => setDeleteStudentTarget(null)}
       />
     </div>
   );
